@@ -17,11 +17,19 @@ public class ProtocolChannelRegistry implements PluginMessageListener
 
     private final Servux plugin;
     private final HudMetadataProtocolBridge hudBridge;
+    private final StructuresProtocolBridge structuresBridge;
+    private final EntitiesProtocolBridge entitiesBridge;
+    private final TweaksProtocolBridge tweaksBridge;
+    private final LitematicsProtocolBridge litematicsBridge;
 
     public ProtocolChannelRegistry(Servux plugin)
     {
         this.plugin = plugin;
         this.hudBridge = new HudMetadataProtocolBridge(this);
+        this.structuresBridge = new StructuresProtocolBridge(this, plugin.getPlayerListener());
+        this.entitiesBridge = new EntitiesProtocolBridge(this, plugin.getPlayerListener());
+        this.tweaksBridge = new TweaksProtocolBridge(this, plugin.getPlayerListener());
+        this.litematicsBridge = new LitematicsProtocolBridge(this, plugin.getPlayerListener());
     }
 
     public void registerAll()
@@ -63,6 +71,30 @@ public class ProtocolChannelRegistry implements PluginMessageListener
         if (this.hudBridge.supports(channel))
         {
             this.hudBridge.handle(player, message);
+            return;
+        }
+
+        if (this.structuresBridge.supports(channel))
+        {
+            this.structuresBridge.handle(player, message);
+            return;
+        }
+
+        if (this.entitiesBridge.supports(channel))
+        {
+            this.entitiesBridge.handle(player, message);
+            return;
+        }
+
+        if (this.tweaksBridge.supports(channel))
+        {
+            this.tweaksBridge.handle(player, message);
+            return;
+        }
+
+        if (this.litematicsBridge.supports(channel))
+        {
+            this.litematicsBridge.handle(player, message);
             return;
         }
 

@@ -37,6 +37,10 @@ public class ServuxCommand implements CommandExecutor, TabCompleter
             sender.sendMessage(ChatColor.GRAY + "Protocol channels enabled: " + this.config.protocolChannelsEnabled());
             sender.sendMessage(ChatColor.GRAY + "Protocol channels: " + String.join(", ", this.channels.getChannels()));
             sender.sendMessage(ChatColor.GRAY + "Tracked players: " + this.playerListener.onlineCount());
+            sender.sendMessage(ChatColor.GRAY + "Registered structure clients: " + this.playerListener.registeredCount("servux:structures"));
+            sender.sendMessage(ChatColor.GRAY + "Registered entity clients: " + this.playerListener.registeredCount("servux:entity_data"));
+            sender.sendMessage(ChatColor.GRAY + "Registered tweaks clients: " + this.playerListener.registeredCount("servux:tweaks"));
+            sender.sendMessage(ChatColor.GRAY + "Registered litematics clients: " + this.playerListener.registeredCount("servux:litematics"));
             sender.sendMessage(ChatColor.GRAY + "Heartbeat ticks: " + this.config.heartbeatTicks());
             sender.sendMessage(ChatColor.GRAY + "Data folder: " + this.plugin.getDataFolder().getAbsolutePath());
             return true;
@@ -50,8 +54,8 @@ public class ServuxCommand implements CommandExecutor, TabCompleter
                 return true;
             }
 
-            sender.sendMessage(ChatColor.GREEN + "Servux MVP config reloaded.");
-            this.config.load();
+            this.plugin.reloadMvpConfig();
+            sender.sendMessage(ChatColor.GREEN + "Servux MVP config reloaded and applied.");
             return true;
         }
 

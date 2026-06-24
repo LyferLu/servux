@@ -41,15 +41,10 @@ public class Servux extends JavaPlugin
         this.config.load();
 
         this.scheduler = new FoliaSchedulerAdapter(this);
-        this.protocolChannels = new ProtocolChannelRegistry(this);
-        if (this.config.protocolChannelsEnabled())
-        {
-            this.protocolChannels.registerAll();
-        }
-
         this.playerListener = new ServuxPlayerListener(this);
         this.getServer().getPluginManager().registerEvents(this.playerListener, this);
-        this.scheduler.startHeartbeat(this.config.heartbeatTicks(), () -> this.getLogger().fine("Servux heartbeat"));
+        this.protocolChannels = new ProtocolChannelRegistry(this);
+        this.applyRuntimeConfig();
 
         PluginCommand command = this.getCommand(Reference.MOD_ID);
         if (command != null)
@@ -109,6 +104,39 @@ public class Servux extends JavaPlugin
     public ServuxPlayerListener getPlayerListener()
     {
         return this.playerListener;
+    }
+
+    public void reloadMvpConfig()
+    {
+        this.config.load();
+        if (this.playerListener != null)
+        {
+            this.playerListener.clearRegistrations();
+        }
+        this.applyRuntimeConfig();
+    }
+
+    private void applyRuntimeConfig()
+    {
+        if (this.playerListener != null)
+        {
+            this.playerListener.clearRegistrations();
+        }
+
+        if (this.protocolChannels != null)
+        {
+            this.protocolChannels.unregisterAll();
+            if (this.config.protocolChannelsEnabled())
+            {
+                this.protocolChannels.registerAll();
+            }
+        }
+
+        if (this.scheduler != null)
+        {
+            this.scheduler.shutdown();
+            this.scheduler.startHeartbeat(this.config.heartbeatTicks(), () -> this.getLogger().fine("Servux heartbeat"));
+        }
     }
 
     private void ensureDataDirectory()
