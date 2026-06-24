@@ -1,0 +1,23 @@
+name: ${mod_name}
+version: ${mod_version}
+main: fi.dy.masa.servux.Servux
+api-version: '26.1'
+folia-supported: true
+commands:
+  servux:
+    description: Servux management command
+    usage: /servux [reload|save|list]
+    permission: servux.commands
+permissions:
+  servux.commands:
+    description: Allows use of the base Servux command
+    default: op
+  servux.commands.reload:
+    description: Allows reloading the Servux MVP state
+    default: op
+  servux.commands.save:
+    description: Allows saving the Servux MVP state
+    default: op
+  servux.commands.list:
+    description: Allows listing the Servux MVP state
+    default: op
